@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chorizos de la Casa Isaza - Chorizo Artesanal Santarrosano</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #8B0000;
+            --color-secondary: #DC143C;
+            --color-accent: #FFD700;
+            --color-dark: #1a1a1a;
+            --color-light: #f5f5f5;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 5px 20px rgba(0,0,0,0.15);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--color-dark);
+            background: linear-gradient(135deg, #fff 0%, #fafafa 100%);
+            overflow-x: hidden;
+        }
+
+        /* ANIMACIONES */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(139, 0, 0, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(139, 0, 0, 0.8); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header-tagline {
+            animation: pulse 2s infinite;
+        }
+
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .header-contact a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.3s;
+        }
+
+        .header-contact a:hover {
+            transform: scale(1.1);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-emoji {
+            font-size: 3em;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-text h1 {
+            font-size: 2.2em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo-text p {
+            font-size: 0.8em;
+            opacity: 0.9;
+            margin-top: -5px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-box {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            color: white;
+            width: 200px;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            background: rgba(255,255,255,0.3);
+            width: 250px;
+        }
+
+        .search-box::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #20BA5A 100%);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* NAV */
+        nav {
+            background: rgba(139, 0, 0, 0.95);
+            padding: 12px 0;
+            box-shadow: var(--shadow-md);
+            margin-top: 10px;
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--color-accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover:before {
+            width: 100%;
+        }
+
+        nav a:hover {
+            background-color: rgba(0,0,0,0.2);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, #C41E3A 100%);
+            background-size: 200% 200%;
+            animation: gradient 8s ease infinite;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin: 30px 0;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            bottom: -75px;
+            right: -75px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .hero h2 {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        .hero-emoji {
+            font-size: 3em;
+            animation: shake 0.6s ease-in-out infinite;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin: 15px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            font-weight: 500;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--color-primary);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-lg);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 15px 40px;
+            border: 3px solid white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--color-primary);
+            transform: scale(1.05);
+        }
+
+        /* SECTION TITLES */
+        .section-title {
+            font-size: 2.5em;
+            color: var(--color-primary);
+            text-align: center;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        #products .section-title {
+            animation: glow 2s ease-in-out infinite;
+            font-size: 2.8em;
+            font-weight: 900;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), #FFD700);
+            border-radius: 5px;
+        }
+
+        section {
+            margin: 50px 0;
+            padding: 40px 0;
+        }
+
+        /* ABOUT SECTION */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 40px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .about-text h3 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 900;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .about-text ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .about-text li {
+            margin-bottom: 10px;
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            height: 300px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-md);
+            border-top: 5px solid var(--color-accent);
+        }
+
+        .whatsapp-link {
+            position: relative;
+            display: block;
+            overflow: hidden;
+            border-radius: 15px;
+            text-decoration: none;
+        }
+
+        .whatsapp-link .image-placeholder {
+            cursor: pointer;
+        }
+
+        .whatsapp-link:hover .image-placeholder {
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(139, 0, 0, 0.3);
+        }
+
+        .whatsapp-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(37, 211, 102, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-link:hover .whatsapp-overlay {
+            opacity: 1;
+        }
+
+        .whatsapp-icon {
+            font-size: 3em;
+            color: white;
+        }
+
+        /* GALLERY */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .gallery-item {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            height: 250px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 3em;
+            position: relative;
+            overflow: hidden;
+            border-top: 5px solid var(--color-accent);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(139, 0, 0, 0.3);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* AMENITIES */
+        .amenities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .amenity {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 15px;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+            border-left: 5px solid var(--color-primary);
+        }
+
+        .amenity:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(139, 0, 0, 0.2);
+        }
+
+        .amenity-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .amenity h3 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        /* PRODUCTS */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            animation: slideInUp 0.8s ease-out;
+            justify-items: center;
+        }
+
+        #products .products > * {
+            max-width: 280px;
+            width: 100%;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            border-top: 5px solid var(--color-primary);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(139, 0, 0, 0.3);
+            border-top-color: var(--color-accent);
+        }
+
+        .product-image {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #C41E3A 100%);
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-category {
+            color: var(--color-secondary);
+            font-size: 0.8em;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name {
+            font-size: 1.4em;
+            color: var(--color-dark);
+            margin-bottom: 12px;
+            font-weight: 900;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 2em;
+            color: var(--color-primary);
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(139, 0, 0, 0.2);
+        }
+
+        .btn-buy {
+            width: 100%;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 0.95em;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-buy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139, 0, 0, 0.3);
+        }
+
+        /* CONTACT FORM */
+        .contact-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            margin: 60px 0;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: white;
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            background: white;
+            color: var(--color-primary);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 1em;
+            transition: all 0.3s;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--color-dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        footer a {
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--color-accent);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            animation: slideInUp 0.3s;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .close {
+            color: var(--color-primary);
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .modal-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.3);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 0;
+            }
+
+            .header-top {
+                flex-direction: column;
+                gap: 8px;
+                font-size: 0.85em;
+            }
+
+            .header-main {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .logo-section {
+                gap: 10px;
+            }
+
+            .logo-emoji {
+                font-size: 2em;
+            }
+
+            .logo-text h1 {
+                font-size: 1.4em;
+                letter-spacing: 1px;
+            }
+
+            .logo-text p {
+                font-size: 0.75em;
+            }
+
+            .search-box {
+                width: 100%;
+                font-size: 0.9em;
+            }
+
+            .btn-whatsapp {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+
+            nav {
+                position: relative;
+                top: 0;
+                padding: 8px 0;
+            }
+
+            nav a {
+                padding: 10px 12px;
+                font-size: 0.75em;
+            }
+
+            .hero {
+                padding: 40px 20px;
+                margin: 15px 0;
+            }
+
+            .hero h2 {
+                font-size: 1.8em;
+                margin-bottom: 10px;
+            }
+
+            .hero p {
+                font-size: 0.95em;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 12px 25px;
+                font-size: 0.9em;
+            }
+
+            .section-title {
+                font-size: 1.5em;
+                margin-bottom: 30px;
+            }
+
+            .section-title::after {
+                width: 60px;
+                height: 4px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .about-text h3, .about-stats h3 {
+                font-size: 1.2em;
+            }
+
+            .amenities-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .amenity-item {
+                padding: 15px;
+                border-radius: 8px;
+            }
+
+            .amenity-item h4 {
+                font-size: 0.95em;
+                margin-bottom: 8px;
+            }
+
+            .amenity-item p {
+                font-size: 0.8em;
+            }
+
+            .products {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 12px;
+            }
+
+            .product-card {
+                border-radius: 8px;
+            }
+
+            .product-image {
+                height: 120px;
+                font-size: 2.5em;
+            }
+
+            .product-info {
+                padding: 12px;
+            }
+
+            .product-name {
+                font-size: 0.9em;
+                margin-bottom: 6px;
+            }
+
+            .product-price {
+                font-size: 1.1em;
+                margin-bottom: 8px;
+            }
+
+            .btn-buy {
+                padding: 8px 10px;
+                font-size: 0.75em;
+            }
+
+            .contact-section {
+                padding: 40px 0;
+                margin: 30px 0;
+            }
+
+            .contact-section h2 {
+                font-size: 1.8em;
+                margin-bottom: 20px;
+            }
+
+            .contact-info {
+                gap: 15px;
+            }
+
+            .contact-item {
+                padding: 15px;
+            }
+
+            .contact-item h3 {
+                font-size: 0.9em;
+            }
+
+            .contact-item a {
+                font-size: 0.95em;
+            }
+
+            .cta-buttons {
+                gap: 10px;
+            }
+
+            footer {
+                padding: 25px 15px;
+            }
+
+            footer p {
+                font-size: 0.85em;
+            }
+
+            .modal-content {
+                margin: 80px 20px;
+                padding: 25px 20px;
+                max-width: 90vw;
+            }
+
+            .modal h2 {
+                font-size: 1.3em;
+            }
+
+            .modal p {
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px 0;
+            }
+
+            .header-top {
+                flex-direction: column;
+                gap: 6px;
+                font-size: 0.75em;
+            }
+
+            .header-contact {
+                gap: 10px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .header-contact a {
+                font-size: 0.8em;
+            }
+
+            .logo-emoji {
+                font-size: 1.5em;
+            }
+
+            .logo-text h1 {
+                font-size: 1.1em;
+            }
+
+            .logo-text p {
+                font-size: 0.65em;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+            }
+
+            .search-box {
+                font-size: 0.85em;
+                padding: 6px 12px;
+            }
+
+            .btn-whatsapp {
+                padding: 8px 12px;
+                font-size: 0.8em;
+                width: 100%;
+            }
+
+            nav {
+                position: relative;
+                top: 0;
+            }
+
+            nav a {
+                padding: 8px 8px;
+                font-size: 0.65em;
+            }
+
+            .hero {
+                padding: 30px 15px;
+                margin: 10px 0;
+            }
+
+            .hero h2 {
+                font-size: 1.4em;
+            }
+
+            .hero p {
+                font-size: 0.85em;
+            }
+
+            .hero-emoji {
+                font-size: 2em;
+            }
+
+            .section-title {
+                font-size: 1.3em;
+                margin-bottom: 20px;
+            }
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .product-image {
+                height: 100px;
+                font-size: 2em;
+            }
+
+            .product-info {
+                padding: 10px;
+            }
+
+            .product-card:hover {
+                transform: translateY(-3px);
+            }
+
+            .amenities-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .amenity-item {
+                padding: 12px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 10px 20px;
+                font-size: 0.85em;
+                width: 100%;
+            }
+
+            footer {
+                padding: 20px 12px;
+                font-size: 0.8em;
+            }
+
+            .modal-content {
+                margin: 60px 15px;
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <span class="header-tagline">🔥 ¡Chorizo Artesanal Santarrosano! 🔥</span>
+                <span class="header-tagline">⭐ ¡100% Natural y Fresco! ⭐</span>
+                <div class="header-contact">
+                    <a href="tel:+573159284808">📞 315 928 4808</a>
+                    <a href="https://wa.me/573159284808?text=Hola%2C%20quiero%20información%20sobre%20los%20chorizos" target="_blank">💬 WhatsApp</a>
+                </div>
+            </div>
+            <div class="header-main">
+                <div class="logo-section">
+                    <div class="logo-emoji">🌶️</div>
+                    <div class="logo-text">
+                        <h1>Chorizos de la Casa</h1>
+                        <p>Chorizo Artesanal Tipo Santarrosano</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <input type="text" class="search-box" placeholder="Buscar...">
+                    <a href="https://wa.me/573159284808?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" class="btn-whatsapp">
+                        💬 Pedir Ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">Acerca de</a></li>
+            <li><a href="#gallery">Galería</a></li>
+            <li><a href="#amenities">Facilidades</a></li>
+            <li><a href="#products">Productos</a></li>
+            <li><a href="#contact">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h2>¡Bienvenido a Chorizos de la Casa Isaza!</h2>
+                <div class="hero-emoji">🥘</div>
+                <p>Delicioso Chorizo Artesanal Tipo Santarrosano</p>
+                <p style="font-size: 1.1em; opacity: 0.95;">100% Natural • Sin Conservantes • Tradición Vallecaucana</p>
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="contactWhatsApp('pedido')">🛒 HACER PEDIDO</button>
+                    <button class="btn-secondary" onclick="scrollToProducts()">Ver Catálogo ↓</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTOS -->
+        <section id="products">
+            <div class="products">
+                <div class="product-card">
+                    <div class="product-image">🍗</div>
+                    <div class="product-info">
+                        <div class="product-category">Clásico</div>
+                        <div class="product-name">Chorizo de Cerdo Tipo Santarrosano</div>
+                        <div class="product-description">Nuestro producto estrella: delicioso chorizo artesanal elaborado con carne de cerdo de la mejor calidad.</div>
+                        <div class="product-price">$8.000 - $15.000</div>
+                        <button class="btn-buy" onclick="contactWhatsApp('producto1')">🛒 PEDIR AHORA</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🎁</div>
+                    <div class="product-info">
+                        <div class="product-category">Paquete</div>
+                        <div class="product-name">Encargas Especiales</div>
+                        <div class="product-description">Si eres restaurante, supermercado o tienes necesidades especiales, contáctanos.</div>
+                        <div class="product-price">Precios Especiales</div>
+                        <button class="btn-buy" onclick="contactWhatsApp('encargo')">🛒 CONSULTAR</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">📦</div>
+                    <div class="product-info">
+                        <div class="product-category">Mayoreo</div>
+                        <div class="product-name">Compra al Mayoreo</div>
+                        <div class="product-description">Bultos especiales y precios mayoristas para distribuidores y empresas.</div>
+                        <div class="product-price">Consultar Precio</div>
+                        <button class="btn-buy" onclick="contactWhatsApp('mayoreo')">🛒 SOLICITAR COTIZACIÓN</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACERCA DE -->
+        <section id="about">
+            <h2 class="section-title">Acerca de Nosotros</h2>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>¿Quiénes Somos?</h3>
+                    <p>Somos una gran empresa familiar Vallecaucana dedicada a la elaboración y comercialización de chorizo artesanal de cerdo, con la tradición y secretos de un buen chorizo santarrosano.</p>
+                </div>
+                <a href="https://wa.me/573159284808?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20chorizos" class="whatsapp-link" target="_blank">
+                    <div class="image-placeholder">
+                        <span>📸</span>
+                    </div>
+                    <div class="whatsapp-overlay">
+                        <span class="whatsapp-icon">💬</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="about-content">
+                <a href="https://wa.me/573159284808?text=Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20producto" class="whatsapp-link" target="_blank">
+                    <div class="image-placeholder">
+                        <span>🍗</span>
+                    </div>
+                    <div class="whatsapp-overlay">
+                        <span class="whatsapp-icon">💬</span>
+                    </div>
+                </a>
+                <div class="about-text">
+                    <h3>Nuestro Producto</h3>
+                    <p>Delicioso chorizo de cerdo artesanal tipo santarrosano</p>
+                    <ul>
+                        <li>Higienicamente elaborado con carne de cerdo previamente seleccionada de la mejor calidad</li>
+                        <li>Especias puras y finas hierbas</li>
+                        <li>100% Natural sin conservantes ni colorantes</li>
+                        <li>Bajo en grasa</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Excelente Surtido de Chorizos para Ti</h3>
+                    <p>Pocas cosas hay más sencillas y más ricas que un buen chorizo Santarrosano. Ningún sitio tiene el surtido como te lo ofrece Chorizos de la Casa Isaza.</p>
+                    <p>¿Tienes un encargo especial? ¿Organizas una comida y quieres sorprender a tus invitados?</p>
+                </div>
+                <a href="https://wa.me/573159284808?text=Tengo%20un%20encargo%20especial%20de%20chorizos" class="whatsapp-link" target="_blank">
+                    <div class="image-placeholder">
+                        <span>🎉</span>
+                    </div>
+                    <div class="whatsapp-overlay">
+                        <span class="whatsapp-icon">💬</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- GALERÍA -->
+        <section id="gallery">
+            <h2 class="section-title">Galería</h2>
+            <div class="gallery">
+                <a href="https://wa.me/573159284808?text=Vi%20la%20galeria%2C%20me%20interesa%20comprar" class="whatsapp-link" target="_blank">
+                    <div class="gallery-item">🍳</div>
+                </a>
+                <a href="https://wa.me/573159284808?text=Me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20productos" class="whatsapp-link" target="_blank">
+                    <div class="gallery-item">🥩</div>
+                </a>
+                <a href="https://wa.me/573159284808?text=Quiero%20probar%20los%20chorizos%20Santarrosanos" class="whatsapp-link" target="_blank">
+                    <div class="gallery-item">👨‍🍳</div>
+                </a>
+                <a href="https://wa.me/573159284808?text=Necesito%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20productos" class="whatsapp-link" target="_blank">
+                    <div class="gallery-item">📦</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- FACILIDADES -->
+        <section id="amenities">
+            <h2 class="section-title">Nuestras Facilidades</h2>
+            <div class="amenities">
+                <div class="amenity">
+                    <div class="amenity-icon">⏰</div>
+                    <h3>Disponibilidad 24 horas</h3>
+                    <p>Estamos disponibles para tomar tus pedidos en cualquier momento</p>
+                </div>
+                <div class="amenity">
+                    <div class="amenity-icon">🅿️</div>
+                    <h3>Aparcamiento Disponible</h3>
+                    <p>Amplio espacio de estacionamiento para tus vehículos</p>
+                </div>
+                <div class="amenity">
+                    <div class="amenity-icon">🚲</div>
+                    <h3>Aparcamiento para Bicicletas</h3>
+                    <p>Servicio seguro para bicicletas</p>
+                </div>
+                <div class="amenity">
+                    <div class="amenity-icon">🚚</div>
+                    <h3>Entregas a Domicilio</h3>
+                    <p>Servicio de delivery para tus compras</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contact" class="contact-section">
+            <h2>Contacta con Nosotros</h2>
+            <div class="contact-form">
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Tu Nombre</label>
+                        <input type="text" id="name" name="name" placeholder="Escribe tu nombre..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Tu Email</label>
+                        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Número de Teléfono</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Tu teléfono..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Cuéntame sobre tu solicitud</label>
+                        <textarea id="message" name="message" placeholder="¿Qué necesitas?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">💬 Enviar por WhatsApp</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Información</h2>
+            <p id="modalContent"></p>
+            <button class="modal-btn" onclick="contactFromModal()">💬 Contactar por WhatsApp</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <h3>🌶️ Chorizos de la Casa Isaza</h3>
+            <p>Chorizo Artesanal Tipo Santarrosano</p>
+            <p>📍 Carrera 11 #39-28, Cali, Valle del Cauca</p>
+            <p>📱 <a href="https://wa.me/573159284808" target="_blank">WhatsApp: 315 928 4808</a> | ☎️ <a href="tel:+573159284808">315 928 4808</a></p>
+            <p style="margin-top: 20px; opacity: 0.6;">© 2026 Chorizos de la Casa Isaza. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function contactWhatsApp(tipo) {
+            const msgs = {
+                'pedido': 'Hola, quiero hacer un pedido de chorizos',
+                'info': 'Hola, me gustaría saber más información',
+                'evento': 'Hola, tengo un evento y necesito chorizos',
+                'producto1': 'Hola, quiero comprar Chorizo de Cerdo Tipo Santarrosano',
+                'encargo': 'Hola, tengo un encargo especial',
+                'mayoreo': 'Hola, me interesa comprar al mayoreo'
+            };
+            window.open(`https://wa.me/573159284808?text=${encodeURIComponent(msgs[tipo])}`, '_blank');
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            const whatsappMessage = `Hola, soy ${name}.\nCorreo: ${email}\nTeléfono: ${phone}\nMensaje: ${message}`;
+            
+            window.open(`https://wa.me/573159284808?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+            
+            document.querySelector('form').reset();
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.onclick = function(e) {
+            const modal = document.getElementById('infoModal');
+            if (e.target === modal) modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
